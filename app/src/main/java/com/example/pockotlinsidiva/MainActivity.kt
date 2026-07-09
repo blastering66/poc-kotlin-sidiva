@@ -11,6 +11,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val urlWeb = "http://10.36.50.180/landing.html"
+        private const val bearerPrefix = "Bearer\u0020"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,7 +24,7 @@ class MainActivity : AppCompatActivity() {
         val openWebButton = findViewById<Button>(R.id.openWebButton)
         val webView = findViewById<WebView>(R.id.webView)
 
-        tokenTextView.text = "Bear" + "er " + jwtToken
+        tokenTextView.text = "$bearerPrefix$jwtToken"
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
@@ -43,7 +44,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun injectAuthToken(webView: WebView, jwtToken: String) {
-        val bearerToken = "Bear" + "er " + jwtToken
+        val bearerToken = "$bearerPrefix$jwtToken"
         val escapedToken = bearerToken
             .replace("\\", "\\\\")
             .replace("\"", "\\\"")
