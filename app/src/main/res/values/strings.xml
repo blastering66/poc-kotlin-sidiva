@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">poc-kotlin-sidiva</string>
+    <string name="open_web">Open Web</string>
+</resources>
