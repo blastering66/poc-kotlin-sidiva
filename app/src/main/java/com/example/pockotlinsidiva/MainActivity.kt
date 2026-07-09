@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
         val openWebButton = findViewById<Button>(R.id.openWebButton)
         val webView = findViewById<WebView>(R.id.webView)
 
-        tokenTextView.text = listOf("Bearer", jwtToken).joinToString(" ")
+        tokenTextView.text = buildBearerToken(jwtToken)
 
         webView.settings.javaScriptEnabled = true
         webView.webViewClient = object : WebViewClient() {
@@ -43,10 +43,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun injectAuthToken(webView: WebView, jwtToken: String) {
-        val bearerToken = listOf("Bearer", jwtToken).joinToString(" ")
+        val bearerToken = buildBearerToken(jwtToken)
         val escapedToken = bearerToken
             .replace("\\", "\\\\")
             .replace("\"", "\\\"")
         webView.evaluateJavascript("window.AUTH_TOKEN = \"$escapedToken\";", null)
+    }
+
+    private fun buildBearerToken(jwtToken: String): String {
+        return listOf("Bearer", jwtToken).joinToString(" ")
     }
 }
